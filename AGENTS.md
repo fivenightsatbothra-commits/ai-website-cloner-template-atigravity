@@ -7,7 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 # Website Reverse-Engineer Template
 
 ## What This Is
-A reusable template for reverse-engineering any website and rebuilding it as a faithful clone using Claude Code. The Next.js + shadcn/ui + Tailwind v4 base is pre-scaffolded — just fill in TARGET.md and run `/clone-website`.
+A reusable template for reverse-engineering any website and rebuilding it as a faithful clone using Antigravity. The Next.js + shadcn/ui + Tailwind v4 base is pre-scaffolded — just fill in TARGET.md and run `/clone-website`.
 
 ## Tech Stack
 - **Framework:** Next.js 16 (App Router, React 19, TypeScript strict)
@@ -55,8 +55,17 @@ docs/
 scripts/            # Asset download scripts
 ```
 
+## Antigravity Tools for This Workflow
+- **`browser_subagent`** — Navigate to target sites, take screenshots, execute JavaScript for CSS extraction, interact with page elements (click, hover, scroll)
+- **`run_command`** — Run npm scripts, TypeScript checks, asset download scripts
+- **`write_to_file` / `replace_file_content`** — Create components, spec files, config updates
+- **`generate_image`** — Generate any placeholder assets if needed
+
 ## MOST IMPORTANT NOTES
-- When launching Claude Code agent teams, ALWAYS have each teammate work in their own worktree branch and merge everyone's work at the end, resolving any merge conflicts smartly since you are basically serving the orchestrator role and have full context to our goals, work given, work achieved, and desired outcomes.
+- Build components sequentially: extract → spec → build → verify → next section
+- Each section gets its own spec file in `docs/research/components/` BEFORE building
+- Verify `npx tsc --noEmit` after each component and `npm run build` after assembly
+- Use `browser_subagent` for ALL browser automation (replaces Chrome MCP)
 
 @docs/research/INSPECTION_GUIDE.md
 @TARGET.md
